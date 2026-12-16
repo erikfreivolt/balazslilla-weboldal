@@ -148,6 +148,9 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 .pay-m{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#1E1E21}
 .pay-row{display:flex;align-items:center;gap:12px}
 @media (max-width:640px){.pay-note{align-self:center;border-radius:24px;padding:12px 18px 12px 12px;max-width:100%}.pay-m{font-size:18.5px}}
+.hero-still{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform;animation:heroDrift 18s ease-in-out infinite alternate,heroBreath 7s ease-in-out infinite alternate}
+@keyframes heroDrift{0%{transform:scale(1.04) translate3d(-1.5%,-1%,0)}100%{transform:scale(1.14) translate3d(1.5%,1.2%,0)}}
+@keyframes heroBreath{0%{filter:brightness(1) saturate(1)}100%{filter:brightness(1.05) saturate(1.08)}}
 </style>
 
 </head>
@@ -521,25 +524,25 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
   function kick() {
     if (!video) return;
     video.muted = true; video.defaultMuted = true; video.playsInline = true; video.loop = true;
-    if (video.paused) { var p = video.play && video.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') imgFallback(); }); }
+    if (video.paused) { var p = video.play && video.play(); if (p && p.catch) p.catch(function () { showStill(); }); }
   }
-  /* iOS alacsony energiaállapotban (Low Power Mode) a videó nem indulhat el magától:
-     ilyenkor ugyanazt az MP4-et képként játsszuk le (Safari/WebKit támogatja), play gomb nélkül */
-  var swapped = false;
-  function imgFallback() {
-    if (swapped || !video) return;
-    var ua = navigator.userAgent || '';
-    var webkit = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Android|Edg\//.test(ua) || /iPhone|iPad|iPod/.test(ua);
-    if (!webkit) return;
-    swapped = true;
-    var img = document.createElement('img');
-    img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    img.className = video.className;
-    img.style.cssText = video.style.cssText;
-    img.onload = function () { video.style.display = 'none'; try { video.pause(); } catch (e) {} };
-    img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
-    img.src = video.currentSrc || video.src;
-    video.parentNode.insertBefore(img, video.nextSibling);
+  /* iOS energiatakarékos módban a rendszer egyetlen weboldalon sem enged automatikus videót,
+     és egy play gombot rak rá. Ilyenkor a videót elrejtjük, és helyette a poszterkép lassan,
+     folyamatosan mozog (CSS animáció), így play gomb soha nem látszik. */
+  var still = null;
+  function showStill() {
+    if (!video || still) return;
+    still = document.createElement('div');
+    still.className = 'hero-still';
+    still.setAttribute('aria-hidden', 'true');
+    still.style.backgroundImage = 'url(' + video.poster + ')';
+    video.parentNode.insertBefore(still, video.nextSibling);
+    video.style.visibility = 'hidden';
+  }
+  function hideStill() {
+    if (!still) return;
+    if (still.parentNode) still.parentNode.removeChild(still);
+    still = null; video.style.visibility = '';
   }
   if (video) {
     var mob = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
@@ -550,6 +553,8 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
     ['touchstart', 'pointerdown', 'click', 'scroll'].forEach(function (ev) { document.addEventListener(ev, kick, { passive: true, capture: true }); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
     setInterval(function () { if (video.paused && !document.hidden) kick(); }, 1500);
+    video.addEventListener('playing', function () { if (video.currentTime > 0 || !video.paused) hideStill(); });
+    setTimeout(function () { if (video.paused || video.currentTime === 0) showStill(); }, 1200);
     kick();
   }
   var hero = document.getElementById('hero');
