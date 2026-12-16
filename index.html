@@ -41,7 +41,7 @@ a[href^="tel:"],a[href^="mailto:"],footer a{display:inline-flex;align-items:cent
 .nav-brand{min-height:44px;justify-content:center}
 a[href*="google.com/maps"]{display:inline-block;padding:6px 0}
 .hero-fade{-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 55%);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 55%)}
-video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-overlay-enclosure,video::-webkit-media-controls-panel,video::-webkit-media-controls-play-button{display:none!important;opacity:0!important;-webkit-appearance:none}
 .nav-btn{background:none;border:0;padding:0;font:inherit;color:#1E1E21;cursor:pointer}.nav-btn:hover{color:#7A5B2E}
 .row-btn:hover{transform:translateY(-2px)}
 .row-btn{transition:transform .25s ease}
@@ -140,18 +140,14 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 .sec-ctas{margin-top:0!important;gap:12px!important}
 .pillars,.rev-grid,.contact-grid{gap:14px!important}
 }
-.pay-strip{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,0.62);border:1px solid rgba(255,255,255,0.9);box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(30,30,33,0.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.pay-new{flex:none;padding:6px 12px;border-radius:999px;background:#1E1E21;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
-.pay-icons{display:inline-flex;gap:6px;flex:none}
-.pay-txt{font-size:14px;font-weight:600;color:#2C2A27;line-height:1.35}
-.pay-ic{position:relative;display:inline-block;flex:none;width:34px;height:23px;border-radius:5px;box-shadow:0 3px 8px rgba(30,30,33,0.18)}
-.pay-ic::before{content:"";position:absolute;left:5px;top:7px;width:8px;height:6px;border-radius:1.5px;background:linear-gradient(135deg,#F2DFB4,#B8955A)}
-.pay-bank{background:linear-gradient(135deg,#2A2A2E,#1E1E21 60%,#3A3630)}
-.pay-szep{background:linear-gradient(135deg,#EBDCB9,#C9AE7C 55%,#B39258)}
-.pay-szep b{position:absolute;right:3px;top:2px;font-size:6.5px;font-weight:800;letter-spacing:0.04em;color:#3D2E14;line-height:1}
-.pay-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pay-row span{margin-left:4px}
-@media (max-width:640px){.pay-strip{align-self:stretch;border-radius:22px;padding:10px 14px 10px 10px;flex-wrap:wrap;row-gap:8px}.pay-txt{font-size:13.5px;flex-basis:100%}}
+.pay-note{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,0.72),rgba(255,255,255,0.42));border:1px solid rgba(201,174,124,0.45);box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 12px 34px rgba(30,30,33,0.07),0 0 28px rgba(255,255,255,0.55);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.pay-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(201,174,124,0.5);color:#8A6A35;box-shadow:0 0 16px rgba(201,174,124,0.35)}
+.pay-ico.sm{width:34px;height:34px}
+.pay-copy{display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.pay-k{font-size:10px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:#8A6A35}
+.pay-m{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#1E1E21}
+.pay-row{display:flex;align-items:center;gap:12px}
+@media (max-width:640px){.pay-note{align-self:center;border-radius:24px;padding:12px 18px 12px 12px;max-width:100%}.pay-m{font-size:18.5px}}
 </style>
 
 </head>
@@ -198,7 +194,7 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 <a href="https://calenza.hu/balazslilla" class="hero-btn" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 56px; padding: 0 34px; background: #1E1E21; color: #FFFFFF; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 10px 40px rgba(201,174,124,0.55), 0 0 60px rgba(255,236,200,0.55)">Időpontfoglalás</a>
 <button type="button" data-open-list class="glass hero-btn" style="font: inherit; cursor: pointer; display: inline-flex; align-items: center; min-height: 56px; padding: 0 34px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #1E1E21; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.85); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 30px rgba(30,30,33,0.08)">Kezelések és árlista</button>
 </div>
-<div class="glass-soft pay-strip"><span class="pay-new">Újdonság</span><span class="pay-icons"><span aria-hidden="true" class="pay-ic pay-bank"></span><span aria-hidden="true" class="pay-ic pay-szep"><b>SZÉP</b></span></span><span class="pay-txt">Mostantól bankkártyával és OTP SZÉP-kártyával is fizethet.</span></div>
+<div class="pay-note"><span class="pay-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M2.5 9.5h19"/><path d="M6 15h4"/></svg></span><span class="pay-copy"><span class="pay-k">Újdonság · Kártyás fizetés</span><span class="pay-m">Bankkártya és <span style="white-space: nowrap">OTP SZÉP-kártya</span></span></span></div>
 </div>
 </header>
 
@@ -422,7 +418,7 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 <div class="glass" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 28px; background: rgba(255,255,255,0.86); border: 1px solid rgba(255,255,255,0.95); box-shadow: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(255,255,255,0.7), 0 0 36px rgba(255,255,255,0.7), 0 14px 40px rgba(30,30,33,0.06)">
 <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #6B4F27">Fizetési lehetőségek</p>
 <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; line-height: 1.2">Bankkártya<br><span style="white-space: nowrap">OTP SZÉP-kártya</span></p>
-<p class="pay-row" style="margin: 0; font-size: 15px; font-weight: 500; color: #3A3833"><span aria-hidden="true" class="pay-ic pay-bank"></span><span aria-hidden="true" class="pay-ic pay-szep"><b>SZÉP</b></span><span>Készpénz mellett mostantól kártyával is.</span></p>
+<p class="pay-row" style="margin: 0; font-size: 15px; font-weight: 500; color: #3A3833"><span class="pay-ico sm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M2.5 9.5h19"/><path d="M6 15h4"/></svg></span><span>Készpénz mellett mostantól kártyával is.</span></p>
 </div>
 </div>
 </section>
@@ -525,7 +521,25 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
   function kick() {
     if (!video) return;
     video.muted = true; video.defaultMuted = true; video.playsInline = true; video.loop = true;
-    if (video.paused) { var p = video.play && video.play(); if (p && p.catch) p.catch(function () {}); }
+    if (video.paused) { var p = video.play && video.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') imgFallback(); }); }
+  }
+  /* iOS alacsony energiaállapotban (Low Power Mode) a videó nem indulhat el magától:
+     ilyenkor ugyanazt az MP4-et képként játsszuk le (Safari/WebKit támogatja), play gomb nélkül */
+  var swapped = false;
+  function imgFallback() {
+    if (swapped || !video) return;
+    var ua = navigator.userAgent || '';
+    var webkit = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Android|Edg\//.test(ua) || /iPhone|iPad|iPod/.test(ua);
+    if (!webkit) return;
+    swapped = true;
+    var img = document.createElement('img');
+    img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.className = video.className;
+    img.style.cssText = video.style.cssText;
+    img.onload = function () { video.style.display = 'none'; try { video.pause(); } catch (e) {} };
+    img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+    img.src = video.currentSrc || video.src;
+    video.parentNode.insertBefore(img, video.nextSibling);
   }
   if (video) {
     var mob = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
