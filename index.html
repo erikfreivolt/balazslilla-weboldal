@@ -173,10 +173,12 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 .rev-cnt{font-size:13px;font-weight:600;color:#4A4640}
 .rev-cnt a{color:#6B4F27;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .stars{position:relative;display:inline-block;font-size:22px;letter-spacing:3px;line-height:1;color:rgba(201,174,124,.28)}
-.stars i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal;color:#C9AE7C;text-shadow:0 0 10px rgba(201,174,124,.55)}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal;color:#C9AE7C}
 .stars.sm{font-size:16px;letter-spacing:2px}
 .rev-live .rev-card{margin:0;padding:30px 30px 28px;border-radius:30px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.7),0 0 36px rgba(255,255,255,.7),0 18px 50px rgba(30,30,33,.07);display:flex;flex-direction:column;gap:16px}
-.rev-card blockquote{margin:0;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.42;color:#17171A}
+.rev-card blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;margin:0;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.42;color:#17171A}
+.rev-card.open blockquote{-webkit-line-clamp:unset;display:block}
+.rev-card .rx{align-self:flex-start;margin:-6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#6B4F27;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rev-card figcaption{display:flex;flex-direction:column;gap:4px;margin-top:auto}
 .rev-card .rn{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#6B4F27}
 .rev-card .rs{font-size:13px;font-weight:500;color:#6F6A61}
@@ -185,11 +187,12 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
 @media (max-width:640px){
 .rev-summary{border-radius:28px;padding:16px 22px;gap:16px;margin-top:-26px}
 .rev-avg{font-size:50px}
-.rev-grid.rev-live{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px!important;margin:0 -24px;padding:4px 24px 18px;scrollbar-width:none}
+.rev-grid.rev-live{display:flex!important;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px!important;margin:-34px -24px 0;padding:4px 24px 14px;scrollbar-width:none}
 .rev-grid.rev-live::-webkit-scrollbar{display:none}
-.rev-live .rev-card{flex:0 0 84%;scroll-snap-align:center}
+.rev-live .rev-card{flex:0 0 74%;scroll-snap-align:center;padding:22px 22px 20px;gap:12px;border-radius:24px}
+.rev-live .rev-card blockquote{font-size:18.5px;line-height:1.38;-webkit-line-clamp:4}
 .rev-live .rev-card:nth-child(n+7){display:flex}
-.rev-more{margin-top:-30px}
+.rev-more{margin-top:-40px;min-height:44px}
 }
 </style>
 
@@ -756,6 +759,14 @@ section.philo.philo{padding-top:8px!important;padding-bottom:56px!important}
         return '<figure class="rev-card">' + stars(x.s, 'sm') + '<blockquote>' + esc(x.c) + '</blockquote><figcaption><span class="rn">' + esc(x.n || 'Vendég') + '</span>' + (meta ? '<span class="rs">' + esc(meta) + '</span>' : '') + '</figcaption></figure>';
       }).join('');
       grid.classList.add('rev-live');
+      [].forEach.call(grid.querySelectorAll('.rev-card'), function (card) {
+        var q = card.querySelector('blockquote');
+        if (q.scrollHeight > q.clientHeight + 4) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'rx'; b.textContent = 'Tovább olvasom';
+          b.onclick = function () { var o = card.classList.toggle('open'); b.textContent = o ? 'Kevesebb' : 'Tovább olvasom'; };
+          q.parentNode.insertBefore(b, q.nextSibling);
+        }
+      });
       if (!document.getElementById('revMore')) {
         var a = document.createElement('a'); a.id = 'revMore'; a.className = 'rev-more'; a.href = PAGE; a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = 'Összes értékelés megtekintése <span aria-hidden="true">→</span>';
